@@ -178,7 +178,10 @@ local function applyFont(object, originalFont)
     end
 end
 
-local function scanFolder(dir, extensions, store)
+-- display names for downloaded font files (file name without extension -> name shown in the lists)
+local FONT_DISPLAY_NAMES = {VERDANAB = "Verdana Bold", minecraft_rus = "Minecraft"}
+
+local function scanFolder(dir, extensions, store, displayNames)
     table.clear(store)
     local names = {}
     if not (listfiles and isfolder and isfolder(dir)) then return names end
@@ -186,6 +189,7 @@ local function scanFolder(dir, extensions, store)
         local file = tostring(path):match("[^/\\]+$") or ""
         local base, ext = file:match("^(.+)%.([^%.]+)$")
         if base and extensions[string.lower(ext)] then
+            base = displayNames and displayNames[base] or base
             store[base] = file
             table.insert(names, base)
         end
@@ -3425,7 +3429,7 @@ function Library:ListFonts()
     ensureFolder(FONT_DIR)
     local list = {"Default"}
     for _, name in ipairs(BUILTIN_FONT_ORDER) do table.insert(list, name) end
-    for _, name in ipairs(scanFolder(FONT_DIR, {ttf = true, otf = true}, fontFiles)) do
+    for _, name in ipairs(scanFolder(FONT_DIR, {ttf = true, otf = true}, fontFiles, FONT_DISPLAY_NAMES)) do
         if not BUILTIN_FONTS[name] then table.insert(list, name) end
     end
     return list
