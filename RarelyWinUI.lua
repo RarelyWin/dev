@@ -353,7 +353,7 @@ local function safeCallback(callback, ...)
     if not ok then warn("[RarelyWinUI callback] " .. tostring(err)) end
 end
 
-local LUCIDE_URL = "https://raw.githubusercontent.com/mstudio45/lucide-roblox-direct/refs/heads/main/source.lua"
+local LUCIDE_URL = "https://raw.githubusercontent.com/notpoiu/lucide-roblox-direct/refs/heads/main/source.lua"
 local LUCIDE_CACHE = CACHE_DIR .. "/lucide.lua"
 local function loadLucide()
     if fileExists(LUCIDE_CACHE) then
